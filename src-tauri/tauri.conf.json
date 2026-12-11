@@ -5,7 +5,7 @@
   "identifier": "com.fbla.tagalong",
   "build": {
     "beforeDevCommand": "npm run dev",
-    "devUrl": "http://localhost:1420",
+    "devUrl": "http://localhost:1430",
     "beforeBuildCommand": "npm run build",
     "frontendDist": "../dist"
   },
@@ -13,8 +13,16 @@
     "windows": [
       {
         "title": "Tagalong",
-        "width": 800,
-        "height": 600
+        "width": 390,
+        "height": 844,
+        "minWidth": 390,
+        "minHeight": 844,
+        "maxWidth": 390,
+        "maxHeight": 844,
+        "resizable": false,
+        "maximizable": false,
+        "fullscreen": false,
+        "center": true
       }
     ],
     "security": {

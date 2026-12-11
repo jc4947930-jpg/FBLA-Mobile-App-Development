@@ -1,1 +1,1 @@
-export {};
+export { SettingsScreen } from "./SettingsScreen";

@@ -1,1 +1,1 @@
-export {};
+export { useLoadDemoTrip } from "./useLoadDemoTrip";

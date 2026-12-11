@@ -1,1 +1,1 @@
-export {};
+export { useSavedTrips } from "./useSavedTrips";
