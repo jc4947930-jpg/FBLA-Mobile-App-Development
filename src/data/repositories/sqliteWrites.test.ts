@@ -3,6 +3,7 @@ import { createSqliteRepositories, type SqlExecutor, type SqlValue } from "./ind
 
 function scripted(selectRows: Array<Record<string, unknown>> = []) {
   const calls: { sql: string; params: SqlValue[] }[] = [];
+  const batches: number[] = [];
   const db: SqlExecutor = {
     async execute(sql, params = []) {
       calls.push({ sql, params });
@@ -11,8 +12,14 @@ function scripted(selectRows: Array<Record<string, unknown>> = []) {
     async select() {
       return selectRows;
     },
+    async transact(statements) {
+      batches.push(statements.length);
+      for (const statement of statements) {
+        calls.push({ sql: statement.sql, params: statement.params });
+      }
+    },
   };
-  return { db, calls };
+  return { db, calls, batches };
 }
 
 function expectStamped(calls: { sql: string }[]) {
@@ -38,6 +45,7 @@ const tripRow: Record<string, unknown> = {
   updated_at: "2027-01-01T00:00:01.000Z",
   deleted_at: null,
   dirty: 1,
+  budget_target_cents: null,
 };
 
 describe("sqlite writes", () => {
@@ -81,7 +89,7 @@ describe("sqlite writes", () => {
   });
 
   it("stamps the expense and each share", async () => {
-    const { db, calls } = scripted();
+    const { db, calls, batches } = scripted();
     const repos = createSqliteRepositories(db, () => "2027-01-01T00:00:02.000Z");
     await repos.expenses.insert({
       tripId: "trip-1",
@@ -98,6 +106,7 @@ describe("sqlite writes", () => {
       ],
     });
     expect(calls.length).toBeGreaterThanOrEqual(3);
+    expect(batches).toEqual([4]);
     expectStamped(calls);
   });
 });

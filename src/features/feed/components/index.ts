@@ -1,1 +1,1 @@
-export {};
+export { FeedScreen } from "./FeedScreen";

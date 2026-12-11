@@ -11,6 +11,9 @@ describe("HomeScreen", () => {
       </MemoryRouter>,
     );
     expect(screen.getByRole("heading", { name: "Tagalong" })).toBeInTheDocument();
+    expect(screen.getByText("Open Tagalong on the phone to load saved trips.")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Create a trip" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Join with a code" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Settings" })).toBeInTheDocument();
   });
 });

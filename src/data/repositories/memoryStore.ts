@@ -5,9 +5,11 @@ import type {
   ExpenseShare,
   FeedPost,
   Member,
+  VaultItem,
   Poll,
   PollOption,
   PollVote,
+  Settlement,
   SyncMeta,
   Trip,
 } from "../../domain";
@@ -26,9 +28,11 @@ export interface MemoryStore {
   shares: ExpenseShare[];
   checklist: ChecklistItem[];
   posts: FeedPost[];
+  vault: VaultItem[];
   polls: Array<Omit<Poll, "options" | "votes">>;
   options: PollOption[];
   votes: PollVote[];
+  settlements: Settlement[];
 }
 
 export function createMemoryStore(): MemoryStore {
@@ -41,8 +45,10 @@ export function createMemoryStore(): MemoryStore {
     shares: [],
     checklist: [],
     posts: [],
+    vault: [],
     polls: [],
     options: [],
     votes: [],
+    settlements: [],
   };
 }

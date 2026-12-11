@@ -40,6 +40,10 @@ async function connect(): Promise<AppDatabase> {
     select(sql, params) {
       return db.select<Array<Record<string, unknown>>>(sql, params ?? []);
     },
+    async transact(statements) {
+      const { invoke } = await import("@tauri-apps/api/core");
+      await invoke("write_transaction", { statements });
+    },
   };
   const migrations = await appliedMigrations(executor);
   const applied = new Set(migrations.map((migration) => migration.version));

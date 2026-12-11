@@ -1,5 +1,11 @@
 import { createId } from "../../lib/ids";
-import type { ChecklistRepository, FeedRepository, MemberRepository, TripRepository } from "./types";
+import type {
+  ChecklistRepository,
+  FeedRepository,
+  MemberRepository,
+  TripRepository,
+  VaultRepository,
+} from "./types";
 import type { MemoryStore } from "./memoryStore";
 import {
   alive,
@@ -15,7 +21,7 @@ import {
 export function memoryTrips(store: MemoryStore, clock: Clock): TripRepository {
   return {
     async insert(draft) {
-      const row = { id: createId(), ...draft, ...stampNew(clock()) };
+      const row = { id: createId(), ...draft, budgetTargetCents: null, ...stampNew(clock()) };
       store.trips.push(row);
       return row;
     },
@@ -114,6 +120,31 @@ export function memoryFeed(store: MemoryStore, clock: Clock): FeedRepository {
     async remove(id) {
       const current = requireAlive(store.posts, id, "feed post");
       writeBack(store.posts, stampDelete(current, clock()));
+    },
+  };
+}
+
+export function memoryVault(store: MemoryStore, clock: Clock): VaultRepository {
+  return {
+    async insert(draft) {
+      const row = { id: createId(), ...draft, ...stampNew(clock()) };
+      store.vault.push(row);
+      return row;
+    },
+    async listByTrip(tripId) {
+      return alive(store.vault)
+        .filter((row) => row.tripId === tripId)
+        .sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+    },
+    async update(id, patch) {
+      const current = requireAlive(store.vault, id, "vault item");
+      const next = touch({ ...current, ...onlyDefined(patch) }, clock());
+      writeBack(store.vault, next);
+      return next;
+    },
+    async remove(id) {
+      const current = requireAlive(store.vault, id, "vault item");
+      writeBack(store.vault, stampDelete(current, clock()));
     },
   };
 }

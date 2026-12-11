@@ -6,6 +6,11 @@
   "permissions": [
     "core:default",
     "opener:default",
+    "notification:default",
+    {
+      "identifier": "opener:allow-default-urls",
+      "allow": [{ "url": "geo:*" }]
+    },
     "sql:default",
     "sql:allow-execute"
   ]

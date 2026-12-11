@@ -13,7 +13,7 @@ import {
   write,
 } from "./sqliteRead";
 
-const TRIP_SELECT = `id, name, destination, start_date, end_date, currency, status, invite_code, cover_emoji, created_at, updated_at, deleted_at, dirty`;
+const TRIP_SELECT = `id, name, destination, start_date, end_date, currency, status, invite_code, cover_emoji, budget_target_cents, created_at, updated_at, deleted_at, dirty`;
 const MEMBER_SELECT = `id, trip_id, display_name, role, color_token, is_me, created_at, updated_at, deleted_at, dirty`;
 const CHECK_SELECT = `id, trip_id, text, "group" AS "group", assignee_member_id, done, created_at, updated_at, deleted_at, dirty`;
 
@@ -21,7 +21,7 @@ export function sqliteTrips(db: SqlExecutor, clock: Clock): TripRepository {
   return {
     async insert(draft) {
       const now = clock();
-      const row = { id: createId(), ...draft, ...stampNew(now) };
+      const row = { id: createId(), ...draft, budgetTargetCents: null, ...stampNew(now) };
       await exec(
         db,
         `INSERT INTO trips (id, name, destination, start_date, end_date, currency, status, invite_code, cover_emoji, created_at, updated_at, deleted_at, dirty)
@@ -63,8 +63,8 @@ export function sqliteTrips(db: SqlExecutor, clock: Clock): TripRepository {
       const next = { ...current, ...onlyDefined(patch), updatedAt: clock(), dirty: true as const };
       await write(
         db,
-        `UPDATE trips SET name = $1, destination = $2, start_date = $3, end_date = $4, currency = $5, status = $6, invite_code = $7, cover_emoji = $8, updated_at = $9, dirty = 1
-         WHERE id = $10 AND deleted_at IS NULL`,
+        `UPDATE trips SET name = $1, destination = $2, start_date = $3, end_date = $4, currency = $5, status = $6, invite_code = $7, cover_emoji = $8, budget_target_cents = $9, updated_at = $10, dirty = 1
+         WHERE id = $11 AND deleted_at IS NULL`,
         [
           next.name,
           next.destination,
@@ -74,6 +74,7 @@ export function sqliteTrips(db: SqlExecutor, clock: Clock): TripRepository {
           next.status,
           next.inviteCode,
           next.coverEmoji,
+          next.budgetTargetCents,
           next.updatedAt,
           id,
         ],

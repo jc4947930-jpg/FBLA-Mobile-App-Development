@@ -1,1 +1,1 @@
-export {};
+export { useVault } from "./useVault";

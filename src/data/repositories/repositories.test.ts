@@ -139,6 +139,17 @@ describe("memory repositories", () => {
       "Second",
       "First",
     ]);
+
+    const saved = await repos.vault.insert({
+      tripId: trip.id,
+      label: "Hostel confirmation",
+      bodyEncrypted: "PEAK-2048",
+      visibility: "all",
+    });
+    expect(saved.dirty).toBe(true);
+    const hidden = await repos.vault.update(saved.id, { visibility: "organizer" });
+    expect(hidden.visibility).toBe("organizer");
+    expect(hidden.dirty).toBe(true);
   });
 
   it("keeps one vote per member and marks the change dirty", async () => {
@@ -200,6 +211,7 @@ describe("memory repositories", () => {
     }
     expect(checklist).toHaveLength(6);
     expect(posts).toHaveLength(5);
+    expect(await repos.vault.listByTrip(seeded.trip.id)).toHaveLength(2);
     expect(posts[0]?.body).toBe("Added sunscreen to the packing list.");
 
     const again = await seedDemoTrip(repos);

@@ -31,9 +31,10 @@ export interface TripDraft {
 
 export interface Trip extends TripDraft, SyncMeta {
   id: string;
+  budgetTargetCents: number | null;
 }
 
-export type TripPatch = Partial<TripDraft>;
+export type TripPatch = Partial<TripDraft> & { budgetTargetCents?: number | null };
 
 export interface MemberDraft {
   tripId: string;
@@ -159,13 +160,29 @@ export interface VoteDraft {
   memberId: string;
 }
 
-export interface Settlement extends SyncMeta {
-  id: string;
+export interface SettlementDraft {
   tripId: string;
   fromMemberId: string;
   toMemberId: string;
   amountCents: number;
   settledAt: string;
+}
+
+export interface Settlement extends SettlementDraft, SyncMeta {
+  id: string;
+}
+
+export interface Transfer {
+  fromMemberId: string;
+  toMemberId: string;
+  amountCents: number;
+}
+
+export interface ExpenseCheck {
+  amountCents: number;
+  paidByMemberId: string;
+  memberIds: string[];
+  shares: ShareDraft[];
 }
 
 export interface VaultItem extends SyncMeta {
@@ -174,4 +191,42 @@ export interface VaultItem extends SyncMeta {
   label: string;
   bodyEncrypted: string;
   visibility: VaultVisibility;
+}
+
+export interface VaultDraft {
+  tripId: string;
+  label: string;
+  /** Plain text until Phase 10. The column stays `body_encrypted` so the cipher can replace the value without a new table. */
+  bodyEncrypted: string;
+  visibility: VaultVisibility;
+}
+
+export type VaultPatch = Partial<Omit<VaultDraft, "tripId">>;
+
+export interface ActivitySpan {
+  id: string;
+  day: string;
+  startTime: string;
+  endTime: string;
+}
+
+export interface Attendance {
+  activityId: string;
+  memberId: string;
+}
+
+export interface Conflict {
+  activityId: string;
+  otherActivityId: string;
+  day: string;
+  memberIds: string[];
+  overlapMinutes: number;
+}
+
+export interface ActivityCheck {
+  day: string;
+  startTime: string;
+  endTime: string;
+  tripStart: string;
+  tripEnd: string;
 }

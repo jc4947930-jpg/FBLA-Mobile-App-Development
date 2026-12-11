@@ -8,10 +8,15 @@ import type {
   Expense,
   ExpenseDraft,
   ExpensePatch,
+  Settlement,
+  SettlementDraft,
   FeedDraft,
   FeedPatch,
   FeedPost,
   Member,
+  VaultDraft,
+  VaultItem,
+  VaultPatch,
   MemberDraft,
   MemberPatch,
   Poll,
@@ -25,9 +30,16 @@ import type {
 
 export type SqlValue = string | number | null;
 
+export interface SqlStatement {
+  sql: string;
+  params: SqlValue[];
+}
+
 export interface SqlExecutor {
   execute(sql: string, params?: SqlValue[]): Promise<{ rowsAffected: number }>;
   select(sql: string, params?: SqlValue[]): Promise<Array<Record<string, unknown>>>;
+  /** Several writes on one connection. The expense row and its shares use this. */
+  transact(statements: SqlStatement[]): Promise<void>;
 }
 
 export interface TripRepository {
@@ -59,6 +71,11 @@ export interface ExpenseRepository {
   remove(id: string): Promise<void>;
 }
 
+export interface SettlementRepository {
+  insert(draft: SettlementDraft): Promise<Settlement>;
+  listByTrip(tripId: string): Promise<Settlement[]>;
+}
+
 export interface ChecklistRepository {
   insert(draft: ChecklistDraft): Promise<ChecklistItem>;
   listByTrip(tripId: string): Promise<ChecklistItem[]>;
@@ -80,12 +97,21 @@ export interface PollRepository {
   remove(id: string): Promise<void>;
 }
 
+export interface VaultRepository {
+  insert(draft: VaultDraft): Promise<VaultItem>;
+  listByTrip(tripId: string): Promise<VaultItem[]>;
+  update(id: string, patch: VaultPatch): Promise<VaultItem>;
+  remove(id: string): Promise<void>;
+}
+
 export interface Repositories {
   trips: TripRepository;
   members: MemberRepository;
   activities: ActivityRepository;
   expenses: ExpenseRepository;
+  settlements: SettlementRepository;
   checklist: ChecklistRepository;
   feed: FeedRepository;
   polls: PollRepository;
+  vault: VaultRepository;
 }

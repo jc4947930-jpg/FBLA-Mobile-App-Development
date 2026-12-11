@@ -1,1 +1,1 @@
-export {};
+export { useFeed } from "./useFeed";

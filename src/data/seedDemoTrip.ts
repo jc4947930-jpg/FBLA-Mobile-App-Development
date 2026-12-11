@@ -162,5 +162,18 @@ export async function seedDemoTrip(repos: Repositories): Promise<SeedResult> {
     });
   }
 
+  const vault = [
+    ["Hostel confirmation", "PEAK-2048", "all"],
+    ["Cabin address", "12 Ruxton Ave, Manitou Springs", "organizer"],
+  ] as const;
+  for (const [label, body, visibility] of vault) {
+    await repos.vault.insert({
+      tripId: trip.id,
+      label,
+      bodyEncrypted: body,
+      visibility,
+    });
+  }
+
   return { trip, created: true };
 }

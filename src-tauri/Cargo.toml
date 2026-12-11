@@ -16,9 +16,11 @@ tauri-build = { version = "2", features = [] }
 [dependencies]
 tauri = { version = "2", features = [] }
 tauri-plugin-opener = "2"
+tauri-plugin-notification = "2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 tauri-plugin-sql = { version = "2.7.0", features = ["sqlite"] }
+sqlx = { version = "0.9.1", features = ["runtime-tokio", "sqlite"] }
 
 [profile.release]
 codegen-units = 1
@@ -28,5 +30,4 @@ panic = "abort"
 strip = true
 
 [dev-dependencies]
-sqlx = { version = "0.9.1", features = ["runtime-tokio", "sqlite"] }
 tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread"] }

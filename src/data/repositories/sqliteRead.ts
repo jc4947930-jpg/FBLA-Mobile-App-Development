@@ -7,6 +7,8 @@ import type {
   FeedKind,
   FeedPost,
   Member,
+  VaultItem,
+  VaultVisibility,
   MemberRole,
   Poll,
   PollOption,
@@ -112,6 +114,7 @@ const ROLES = ["organizer", "traveler"] as const;
 const SPLITS = ["equal", "custom", "percent"] as const;
 const GROUPS = ["packing", "todo"] as const;
 const KINDS = ["announcement", "update", "poll_ref"] as const;
+const VISIBILITY = ["all", "organizer"] as const;
 
 export function tripFrom(row: Record<string, unknown>): Trip {
   return {
@@ -124,6 +127,7 @@ export function tripFrom(row: Record<string, unknown>): Trip {
     status: oneOf<TripStatus>(text(row, "status"), TRIP_STATUS, "status"),
     inviteCode: text(row, "invite_code"),
     coverEmoji: text(row, "cover_emoji"),
+    budgetTargetCents: integerOrNull(row, "budget_target_cents"),
     ...syncFrom(row),
   };
 }
@@ -199,6 +203,17 @@ export function feedFrom(row: Record<string, unknown>): FeedPost {
     authorMemberId: text(row, "author_member_id"),
     kind: oneOf<FeedKind>(text(row, "kind"), KINDS, "kind"),
     body: text(row, "body"),
+    ...syncFrom(row),
+  };
+}
+
+export function vaultFrom(row: Record<string, unknown>): VaultItem {
+  return {
+    id: text(row, "id"),
+    tripId: text(row, "trip_id"),
+    label: text(row, "label"),
+    bodyEncrypted: text(row, "body_encrypted"),
+    visibility: oneOf<VaultVisibility>(text(row, "visibility"), VISIBILITY, "visibility"),
     ...syncFrom(row),
   };
 }

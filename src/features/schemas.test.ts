@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { parseExpenseForm } from "./budget/schema";
 import { parseActivityForm } from "./itinerary/schema";
 import { parseTripForm } from "./trips/schema";
+import { parseVaultForm } from "./vault/schema";
 
 describe("form schemas", () => {
   it("accepts a trip and rejects a bad invite code", () => {
@@ -63,5 +64,22 @@ describe("form schemas", () => {
     if (!parsed.ok) {
       expect(parsed.error.some((issue) => issue.field === "startTime")).toBe(true);
     }
+  });
+
+  it("accepts a vault label and rejects a blank one", () => {
+    const valid = parseVaultForm({
+      tripId: "00000000-0000-4000-8000-000000000001",
+      label: "Hostel confirmation",
+      body: "PEAK-2048",
+      visibility: "all",
+    });
+    expect(valid.ok).toBe(true);
+    const invalid = parseVaultForm({
+      tripId: "00000000-0000-4000-8000-000000000001",
+      label: "  ",
+      body: "PEAK-2048",
+      visibility: "organizer",
+    });
+    expect(invalid.ok).toBe(false);
   });
 });

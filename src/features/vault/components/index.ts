@@ -1,1 +1,1 @@
-export {};
+export { VaultScreen } from "./VaultScreen";
