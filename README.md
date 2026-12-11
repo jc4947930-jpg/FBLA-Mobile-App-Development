@@ -25,6 +25,8 @@
 | `docs/03-build-plan.md` | Phased tasks with acceptance criteria (the "execute this" doc) |
 | `docs/04-social-integration.md` | Native social sharing + deep links (worth up to 5 pts, plus demo wow) |
 | `docs/05-judge-docs-and-presentation.md` | Planning-doc templates, 7-minute script, demo checklist, self-score |
+| `docs/06-supabase-setup.md` | Create the Supabase project, run the schema, and put the publishable key in `.env` |
+| `docs/explain/how-the-code-works.md` | Plain-language script for explaining the code, with a file path under each answer |
 
 ## Read this before you start
 

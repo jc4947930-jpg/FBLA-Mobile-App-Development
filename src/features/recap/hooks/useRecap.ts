@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { useReloadOnSync } from "../../sync/useReloadOnSync";
 import { isTauriRuntime } from "../../../services/runtime";
 import { loadRecap } from "../../../services/recap";
 import type { TripDump } from "../../../services/recap";
@@ -37,6 +38,7 @@ export function useRecap(tripId: string) {
   useEffect(() => {
     reload();
   }, [reload]);
+  useReloadOnSync(reload);
 
   const stats: RecapStats | null = snapshot
     ? recapStats({

@@ -1,5 +1,5 @@
-export { offlineJoinService } from "./join";
-export type { JoinRequest, JoinService, JoinedTrip } from "./join";
+export { joinTrip } from "./join";
+export type { JoinRequest, JoinedTrip } from "./join";
 export { isTauriRuntime } from "./runtime";
 export {
   createTrip,

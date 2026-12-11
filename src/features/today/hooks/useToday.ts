@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { useReloadOnSync } from "../../sync/useReloadOnSync";
 import { parseFeedForm } from "../../feed/schema";
 import { createFeedPost } from "../../../services/feed";
 import { openInMaps } from "../../../services/itinerary";
@@ -48,6 +49,7 @@ export function useToday(tripId: string) {
   useEffect(() => {
     reload();
   }, [reload]);
+  useReloadOnSync(reload);
 
   async function sendUpdate(): Promise<void> {
     const me = snapshot?.members.find((member) => member.isMe);

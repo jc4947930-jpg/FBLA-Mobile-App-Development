@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { useReloadOnSync } from "../../sync/useReloadOnSync";
 import type { FeedKind, ValidationIssue } from "../../../domain";
 import { parseFeedForm } from "../schema";
 import {
@@ -44,6 +45,7 @@ export function useFeed(tripId: string) {
   useEffect(() => {
     reload();
   }, [reload]);
+  useReloadOnSync(reload);
 
   function resetMessages(): void {
     setIssues([]);

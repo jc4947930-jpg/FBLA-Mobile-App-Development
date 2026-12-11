@@ -28,3 +28,15 @@ Hard part: keeping a confirmation number off the traveler's screen and out of se
 2026-12-10 — Phase 7 today and recap. An active trip gets a Today link: the next activity that has not ended, how long until it, where it is, who is going, and the rest of today. Quick actions open the budget, post a feed update, or open Maps. A reminder button explains that the alert stays on the phone, then asks Android for permission and schedules it 30 minutes before the start. A completed trip swaps that link for Recap. The total and each person's paid and share lines are the same functions the budget screen uses. The card is HTML at 1080×1350, saved as a PNG, with the compass-pin and three dots drawn in the page. Export writes JSON of the trip rows and a plain-text itinerary.
 
 Hard part: a phone webview can paint that HTML-to-PNG step blank, so a blank result is drawn again from the same words. Desktop Tauri also ignores the schedule and shows the notification immediately.
+
+2026-12-10 — Phase 8 sync. `supabase/schema.sql` adds `trips` (so a code can be looked up before someone is a member), `trip_members`, and `sync_records`, with row level security so only members of a trip can read or write its rows. Organizer-only vault rows stay with the person who created the trip. The app signs in anonymously with the anon key. There is no service key in the app.
+
+Dirty rows are pushed, then rows newer than `last_pulled_at` are pulled. The newer `updated_at` wins, including when one side deleted the row. The same row pulled again does nothing. A realtime event starts a pull, and the loop also tries every two seconds. If the server is down, the chip says Offline and the phone keeps its own data. Join types the code, pulls that trip, and adds this phone as a traveler.
+
+Hard part: the joiner is not a member yet, so the invite code cannot live only inside `sync_records` or row level security would hide it. `create_trip` takes the trip id and the code; the architecture names that function but not its arguments.
+
+2026-12-10 — Docs for the Supabase project and for explaining the code. `docs/06-supabase-setup.md` is the click-path: anonymous sign-ins, the publishable key (not the secret), running `supabase/schema.sql` once, and rebuilding so Vite actually inlines `.env`. `docs/explain/how-the-code-works.md` is the file a teammate opens when a judge asks which layer saved a row. The phase notes stay the longer Q&A.
+
+Hard part: the dashboard now shows a publishable key and still accepts the old anon JWT, and anonymous sign-in is off until someone turns on both new sign-ups and anonymous users. CAPTCHA has to stay off because the app does not send a challenge token.
+
+2026-12-10 — Rewrote the code walkthrough for teammates who have to explain it without living in the files. `docs/explain/how-the-code-works.md` now leads with a sentence to say, then the path to open if a judge asks. The Supabase page got the same treatment on the "what is a key" answers. The click-by-click setup is unchanged.

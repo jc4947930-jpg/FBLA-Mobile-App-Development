@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { useReloadOnSync } from "../../sync/useReloadOnSync";
 import type { Member, Trip } from "../../../domain";
 import { isTauriRuntime, loadTrip } from "../../../services";
 
@@ -44,6 +45,7 @@ export function useTripDetail(tripId: string): TripDetailState & { reload: () =>
   useEffect(() => {
     reload();
   }, [reload]);
+  useReloadOnSync(reload);
 
   return { ...state, reload };
 }

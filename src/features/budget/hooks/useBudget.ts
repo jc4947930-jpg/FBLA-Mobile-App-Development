@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { useReloadOnSync } from "../../sync/useReloadOnSync";
 import type { Expense, Transfer, ValidationIssue } from "../../../domain";
 import { parseCents } from "../../../lib/money";
 import { isTauriRuntime } from "../../../services/runtime";
@@ -63,6 +64,7 @@ export function useBudget(tripId: string) {
   useEffect(() => {
     reload();
   }, [reload]);
+  useReloadOnSync(reload);
 
   function change(next: ExpenseFormValue): void {
     setForm(next);

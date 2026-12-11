@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { useReloadOnSync } from "../../sync/useReloadOnSync";
 import type { Activity, PollVote, ValidationIssue } from "../../../domain";
 import { isTauriRuntime } from "../../../services/runtime";
 import {
@@ -68,6 +69,7 @@ export function useItinerary(tripId: string) {
   useEffect(() => {
     reload();
   }, [reload]);
+  useReloadOnSync(reload);
 
   const me = snapshot?.members.find((member) => member.isMe) ?? null;
 

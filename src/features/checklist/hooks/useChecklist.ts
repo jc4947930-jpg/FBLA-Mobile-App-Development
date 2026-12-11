@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { useReloadOnSync } from "../../sync/useReloadOnSync";
 import type { ChecklistGroup, ChecklistItem, ValidationIssue } from "../../../domain";
 import {
   assigneeIssue,
@@ -45,6 +46,7 @@ export function useChecklist(tripId: string) {
   useEffect(() => {
     reload();
   }, [reload]);
+  useReloadOnSync(reload);
 
   function resetMessages(): void {
     setIssues([]);

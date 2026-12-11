@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { useReloadOnSync } from "../../sync/useReloadOnSync";
 import {
   emptySearch,
   loadSearch,
@@ -40,6 +41,7 @@ export function useTripSearch(tripId: string) {
   useEffect(() => {
     reload();
   }, [reload]);
+  useReloadOnSync(reload);
 
   const groups: GroupedSearch = snapshot
     ? searchTrip(query, snapshot.role, snapshot.activities, snapshot.checklist, snapshot.posts, snapshot.vault)

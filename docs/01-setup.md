@@ -92,3 +92,7 @@ npm run tauri android build -- --apk
 git init && git add -A && git commit -m "chore: scaffold Tauri 2 + React app"
 ```
 Use GitHub Projects (Kanban) for planning evidence. Branch per phase; merge only when "Definition of done" in `AGENTS.md` is met.
+
+## 8. Supabase (only for sync and Join)
+
+The app plans trips with no cloud project. Two phones sharing one trip need Supabase. Follow `docs/06-supabase-setup.md`: anonymous sign-in on, `supabase/schema.sql` run once, URL and publishable key in `.env`, then rebuild the APK. Do not put the secret key in the app.

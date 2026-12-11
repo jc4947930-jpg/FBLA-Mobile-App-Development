@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { useReloadOnSync } from "../../sync/useReloadOnSync";
 import type { ValidationIssue, VaultVisibility } from "../../../domain";
 import { parseVaultForm } from "../schema";
 import {
@@ -44,6 +45,7 @@ export function useVault(tripId: string) {
   useEffect(() => {
     reload();
   }, [reload]);
+  useReloadOnSync(reload);
 
   function resetMessages(): void {
     setIssues([]);
