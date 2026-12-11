@@ -1,0 +1,36 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Secrets and local env (UI prefs may use localStorage; trip data never lives here)
+.env
+.env.*
+!.env.example
+
+# Android / iOS signing material — keep keystores outside git
+*.jks
+*.keystore
+*.p12
+*.mobileprovision
+keystore.properties
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
